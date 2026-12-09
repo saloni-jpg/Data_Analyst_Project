@@ -1,0 +1,6 @@
+venv/
+dataset/*.csv
+olist.db
+excel_analysis/sales_clean.csv
+__pycache__/
+.DS_Store

@@ -1,0 +1,31 @@
+-- Query 1: orders by status
+SELECT order_status, COUNT(*) AS total_orders
+FROM olist_orders_dataset
+GROUP BY order_status
+ORDER BY total_orders DESC;
+
+-- Query 2: total sales
+SELECT ROUND(SUM(price), 2) AS total_sales
+FROM olist_order_items_dataset;
+
+-- Query 3: top 10 categories by sales
+SELECT t.product_category_name_english AS category,
+       ROUND(SUM(i.price), 2) AS sales
+FROM olist_order_items_dataset i
+JOIN olist_products_dataset p ON i.product_id = p.product_id
+JOIN product_category_name_translation t
+     ON p.product_category_name = t.product_category_name
+GROUP BY category
+ORDER BY sales DESC
+LIMIT 10;
+
+-- Query 4: top 10 states by customers
+SELECT customer_state, COUNT(DISTINCT customer_unique_id) AS customers
+FROM olist_customers_dataset
+GROUP BY customer_state
+ORDER BY customers DESC
+LIMIT 10;
+
+-- Query 5: average review score
+SELECT ROUND(AVG(review_score), 2) AS avg_review_score
+FROM olist_order_reviews_dataset;
