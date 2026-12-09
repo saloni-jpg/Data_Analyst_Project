@@ -53,4 +53,4 @@ Link: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 ![Delivery vs Review](reports/delivery_vs_review.png)
 
 ## Full Report
-See reports/sales_report.pdf
+[Click here to open the full report](https://github.com/YOUR-USERNAME/YOUR-REPO/blob/main/reports/sales_report.pdf)
