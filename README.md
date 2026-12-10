@@ -54,3 +54,15 @@ Link: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 
 ## Full Report
 [Click here to open the full report](reports/sales_report.pdf)
+
+## Part 2: Late Delivery Prediction (Machine Learning)
+Built a Random Forest classifier (scikit-learn) to predict whether an order will be delivered after its estimated date, using only information available when the order is placed (estimated delivery days, purchase month, freight, price, weight, volume, state).
+
+- Data: 96,470 delivered orders, 8.1% late
+- Result on the test set: ROC-AUC 0.77, 58% of late orders detected (recall), 22% precision
+- Most important features: purchase month, estimated delivery days, freight value
+- Code: python_analysis/late_delivery_model.py
+
+Limitations: the train/test split is random and not time-based, and precision is low, so the model works best as a screening tool.
+
+![Feature importance](reports/late_delivery_features.png)
